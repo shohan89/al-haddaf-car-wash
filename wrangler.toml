@@ -2,7 +2,15 @@ name = "al-haddaf-car-wash"
 compatibility_date = "2026-08-04"
 compatibility_flags = ["nodejs_compat"]
 main = ".open-next/worker.js"
-assets = { directory = ".open-next/assets", binding = "ASSETS" }
+
+# html_handling: default ("auto-trailing-slash") 307-redirects a bare
+# directory path like /car-wash-dubai to /car-wash-dubai/ before index.html
+# is served — that extra redirect hop was causing Lighthouse/PageSpeed to
+# fail LCP measurement on the static landing pages. "drop-trailing-slash"
+# serves the bare path directly (matches the canonical URLs already used in
+# these pages' <link rel="canonical">) and redirects the trailing-slash
+# form to it instead.
+assets = { directory = ".open-next/assets", binding = "ASSETS", html_handling = "drop-trailing-slash" }
 
 # ------------------------------------------------------------------------------
 # Hyperdrive — lets this Worker reach the Supabase Postgres database. Workers
