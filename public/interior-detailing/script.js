@@ -34,8 +34,19 @@
      homepage hero, reimplemented here in vanilla JS for the static page.
   ------------------------------------------------------------------------ */
   function initHeroSlider() {
+    var slider = document.getElementById('heroSlider');
     var slides = document.querySelectorAll('#heroSlider .hero__bg-img');
     if (slides.length < 2) return;
+
+    // Enable the crossfade transition only after the first slide has already
+    // painted — a transition present on that very first frame can make
+    // Chrome skip the paint-timing entry for it entirely (showed up as
+    // Lighthouse/PageSpeed Insights reporting no Largest Contentful Paint).
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        if (slider) slider.classList.add('is-ready');
+      });
+    });
 
     var current = 0;
     setInterval(function () {

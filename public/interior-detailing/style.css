@@ -356,9 +356,13 @@ section { position: relative; }
   height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 1.2s ease;
 }
 .hero__bg-img.is-active { opacity: 0.95; }
+/* The crossfade transition is added by JS only after the first paint — a
+   transition present on the very first frame can make Chrome miss the
+   paint-timing entry for this element, which showed up as Lighthouse/
+   PageSpeed Insights failing to detect any Largest Contentful Paint at all. */
+.hero__media.is-ready .hero__bg-img { transition: opacity 1.2s ease; }
 
 .hero__overlay {
   position: absolute;
