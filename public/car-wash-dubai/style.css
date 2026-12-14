@@ -345,6 +345,17 @@ section { position: relative; }
 .hero__media {
   position: absolute;
   inset: 0;
+  /* Fixed px cap, not vh-based — confirmed via the real PSI API's own
+     boundingRect data that the hero image's clipped visible area was
+     exactly 412x823, i.e. 100% of the mobile viewport in both
+     dimensions. Chrome's LCP candidate selection excludes any element
+     that exactly fills the viewport, treating it as a decorative
+     background rather than content, so the page had zero eligible LCP
+     candidates at all (NO_LCP). An earlier 92vh cap (~757px of 823)
+     was tried and re-measured via the API — still too close to 100%
+     to break the match. This fixed value guarantees real separation
+     from the viewport height on any real device. */
+  max-height: 620px;
   z-index: 0;
   background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-dark) 100%);
 }

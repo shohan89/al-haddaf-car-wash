@@ -345,6 +345,10 @@ section { position: relative; }
 .hero__media {
   position: absolute;
   inset: 0;
+  /* Fixed px cap, not vh-based — see car-wash-dubai/style.css for why
+     (confirmed via real PSI API boundingRect data: 412x823 = exactly
+     100% of the mobile viewport, excluded from LCP candidacy). */
+  max-height: 620px;
   z-index: 0;
   background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-dark) 100%);
 }
