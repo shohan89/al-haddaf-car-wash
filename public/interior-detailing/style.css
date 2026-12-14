@@ -345,6 +345,10 @@ section { position: relative; }
 .hero__media {
   position: absolute;
   inset: 0;
+  /* Capped below 100vh on purpose — see car-wash-dubai/style.css for why:
+     a full-viewport background image gets excluded from Chrome's LCP
+     candidacy entirely (confirmed NO_LCP via the real PSI API). */
+  max-height: 92vh;
   z-index: 0;
   background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-dark) 100%);
 }

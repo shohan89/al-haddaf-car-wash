@@ -345,6 +345,17 @@ section { position: relative; }
 .hero__media {
   position: absolute;
   inset: 0;
+  /* Cap below 100vh on purpose — Chrome's LCP algorithm excludes any
+     element whose visible (viewport-clipped) area exactly fills the
+     viewport, treating it as a decorative background rather than
+     content. This hero's own height (full lead form stacked below the
+     text on mobile) is taller than the viewport, so the background
+     image's clipped visible area was exactly 100% width x 100% height
+     — disqualifying it, and with nothing else large enough to replace
+     it, Lighthouse/PSI found zero LCP candidates at all (NO_LCP),
+     confirmed via the real PageSpeed Insights API, not just a slow
+     score. */
+  max-height: 92vh;
   z-index: 0;
   background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-dark) 100%);
 }
