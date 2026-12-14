@@ -20,5 +20,11 @@ export default function middleware(req: NextRequest) {
 
 export const config = {
   // https://nextjs.org/docs/app/building-your-application/routing/middleware#matcher
-  matcher: ["/((?!api|_next/static|_next/image|.*\\.png$).*)"],
+  // Skip every static file, not just .png — this used to exclude only
+  // .png, so .jpg/.jpeg/.svg/etc still ran through the www -> bare-domain
+  // redirect above. On www.alhaddafcarwash.com that meant every hero/
+  // gallery image took an extra 308 hop before it could even start
+  // downloading, which was silently breaking Lighthouse/PSI's LCP
+  // detection on the www host (the exact host PSI/GTmetrix test).
+  matcher: ["/((?!api|_next/static|_next/image|.*\\..*$).*)"],
 }
