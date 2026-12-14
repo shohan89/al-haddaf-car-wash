@@ -282,11 +282,17 @@
       return;
     }
 
+    // See car-wash-dubai/script.js for why is-revealing and is-visible
+    // are added a frame apart.
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+          var el = entry.target;
+          el.classList.add('is-revealing');
+          requestAnimationFrame(function () {
+            el.classList.add('is-visible');
+          });
+          observer.unobserve(el);
         }
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });

@@ -1053,8 +1053,12 @@ section { position: relative; }
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
+/* No `transition` on the base .reveal rule — see car-wash-dubai/style.css
+   for why (confirmed real NO_LCP via the PSI API; matches
+   crbug.com/1104218). JS adds `is-revealing` a frame before
+   `is-visible`. */
+.reveal.is-revealing { transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 @keyframes pulseGlow {

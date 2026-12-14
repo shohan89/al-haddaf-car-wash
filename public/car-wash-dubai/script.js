@@ -291,11 +291,21 @@
       return;
     }
 
+    // `is-revealing` (enables the transition) and `is-visible` (the
+    // actual end state) are added a frame apart on purpose — adding
+    // both at once wouldn't animate (no prior frame to transition
+    // from), and `transition` must never be present on any .reveal
+    // element before it's actually about to come into view (see
+    // style.css for why).
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
+          var el = entry.target;
+          el.classList.add('is-revealing');
+          requestAnimationFrame(function () {
+            el.classList.add('is-visible');
+          });
+          observer.unobserve(el);
         }
       });
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });

@@ -1064,8 +1064,16 @@ section { position: relative; }
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
+/* No `transition` on the base .reveal rule — confirmed via the real
+   PageSpeed Insights API that an opacity-transition-capable element
+   ANYWHERE on the page, even off-screen and well below the fold, can
+   make Chrome never emit a Largest Contentful Paint trace entry for
+   the whole page at all (matches crbug.com/1104218). JS adds
+   `is-revealing` (which enables the transition) one frame before
+   `is-visible` (which triggers it), only once an element is about to
+   actually scroll into view. */
+.reveal.is-revealing { transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
 @keyframes pulseGlow {
