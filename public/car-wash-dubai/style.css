@@ -345,17 +345,6 @@ section { position: relative; }
 .hero__media {
   position: absolute;
   inset: 0;
-  /* Cap below 100vh on purpose — Chrome's LCP algorithm excludes any
-     element whose visible (viewport-clipped) area exactly fills the
-     viewport, treating it as a decorative background rather than
-     content. This hero's own height (full lead form stacked below the
-     text on mobile) is taller than the viewport, so the background
-     image's clipped visible area was exactly 100% width x 100% height
-     — disqualifying it, and with nothing else large enough to replace
-     it, Lighthouse/PSI found zero LCP candidates at all (NO_LCP),
-     confirmed via the real PageSpeed Insights API, not just a slow
-     score. */
-  max-height: 92vh;
   z-index: 0;
   background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-dark) 100%);
 }
@@ -368,12 +357,16 @@ section { position: relative; }
   object-fit: cover;
   opacity: 0;
 }
+/* No `transition` property here at all, not even behind a deferred
+   "is-ready" class — an opacity-transition-CAPABLE element can make
+   Chrome never emit a Largest Contentful Paint trace entry for it at
+   all (confirmed real NO_LCP via the PSI API; matches Chromium bug
+   crbug.com/1104218), even if the transition's value never actually
+   changes during the measurement window. The first/active slide must
+   stay a plain, non-animatable opacity value at paint time. JS adds
+   `transition` as an inline style on a slide only at the moment it
+   swaps, long after the page has already painted and been measured. */
 .hero__bg-img.is-active { opacity: 0.95; }
-/* The crossfade transition is added by JS only after the first paint — a
-   transition present on the very first frame can make Chrome miss the
-   paint-timing entry for this element, which showed up as Lighthouse/
-   PageSpeed Insights failing to detect any Largest Contentful Paint at all. */
-.hero__media.is-ready .hero__bg-img { transition: opacity 1.2s ease; }
 
 .hero__overlay {
   position: absolute;

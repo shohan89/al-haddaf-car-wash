@@ -345,10 +345,6 @@ section { position: relative; }
 .hero__media {
   position: absolute;
   inset: 0;
-  /* Capped below 100vh on purpose — see car-wash-dubai/style.css for why:
-     a full-viewport background image gets excluded from Chrome's LCP
-     candidacy entirely (confirmed NO_LCP via the real PSI API). */
-  max-height: 92vh;
   z-index: 0;
   background: linear-gradient(160deg, var(--color-primary-dark) 0%, var(--color-dark) 100%);
 }
@@ -361,12 +357,12 @@ section { position: relative; }
   object-fit: cover;
   opacity: 0;
 }
+/* No `transition` property here at all — see car-wash-dubai/style.css
+   for why: an opacity-transition-capable element can make Chrome never
+   emit a Largest Contentful Paint entry for it (confirmed real NO_LCP
+   via the PSI API; matches crbug.com/1104218). JS adds `transition` as
+   an inline style on a slide only at the moment it swaps. */
 .hero__bg-img.is-active { opacity: 0.95; }
-/* The crossfade transition is added by JS only after the first paint — a
-   transition present on the very first frame can make Chrome miss the
-   paint-timing entry for this element, which showed up as Lighthouse/
-   PageSpeed Insights failing to detect any Largest Contentful Paint at all. */
-.hero__media.is-ready .hero__bg-img { transition: opacity 1.2s ease; }
 
 .hero__overlay {
   position: absolute;
