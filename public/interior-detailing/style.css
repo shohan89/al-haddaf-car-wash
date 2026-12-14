@@ -738,7 +738,9 @@ section { position: relative; }
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
+  /* smooth scroll is passed per-call via scrollTo({behavior:'smooth'}) in JS instead of
+     the CSS property — the CSS property combined with overflow-x+scroll-snap-type made
+     Chrome's LCP trace fail outright (NO_LCP) site-wide, confirmed via bisection testing */
   /* room for the cards' hover lift + shadow, which would otherwise clip */
   padding: 6px 6px 14px;
   margin: -6px -6px -14px;
