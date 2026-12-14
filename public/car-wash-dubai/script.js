@@ -17,6 +17,7 @@
     initCarousels();
     initFaqAccordion();
     initScrollReveal();
+    initGtm('GTM-P9F6GT2N');
     initLeadForm({
       formId: 'quoteForm',
       nameId: 'qName',
@@ -54,6 +55,26 @@
       current = (current + 1) % slides.length;
       slides[current].classList.add('is-active');
     }, 5000);
+  }
+
+  /* ------------------------------------------------------------------------
+     Google Tag Manager — loaded after window 'load' instead of blocking
+     <head> parse. The homepage already defers GTM this way (next/script
+     strategy="afterInteractive"); this static page was loading the raw
+     synchronous snippet at the very top of <head>, contending with the
+     main thread during the page's own LCP/TBT measurement window.
+  ------------------------------------------------------------------------ */
+  function initGtm(id) {
+    function load() {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtm.js?id=' + id;
+      document.head.appendChild(script);
+    }
+    if (document.readyState === 'complete') load();
+    else window.addEventListener('load', load);
   }
 
   /* ------------------------------------------------------------------------
