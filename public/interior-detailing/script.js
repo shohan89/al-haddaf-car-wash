@@ -35,6 +35,25 @@
      homepage hero, reimplemented here in vanilla JS for the static page.
   ------------------------------------------------------------------------ */
   function initHeroSlider() {
+    var slider = document.getElementById('heroSlider');
+    if (!slider) return;
+    var overlay = slider.querySelector('.hero__overlay');
+    var otherSrcs = ['/Alhaddafcarwash-2.jpg', '/Alhaddafcarwash-3.jpg'];
+
+    // Only the first/active slide exists in the server-rendered HTML —
+    // see car-wash-dubai/script.js for why (confirmed real NO_LCP via
+    // the PSI API: three same-size stacked images at initial paint).
+    otherSrcs.forEach(function (src) {
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.className = 'hero__bg-img';
+      img.width = 1920;
+      img.height = 1080;
+      img.loading = 'lazy';
+      slider.insertBefore(img, overlay);
+    });
+
     var slides = document.querySelectorAll('#heroSlider .hero__bg-img');
     if (slides.length < 2) return;
 

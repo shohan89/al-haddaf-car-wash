@@ -35,6 +35,31 @@
      homepage hero, reimplemented here in vanilla JS for the static page.
   ------------------------------------------------------------------------ */
   function initHeroSlider() {
+    var slider = document.getElementById('heroSlider');
+    if (!slider) return;
+    var overlay = slider.querySelector('.hero__overlay');
+    var otherSrcs = ['/Alhaddafcarwash-2.jpg', '/Alhaddafcarwash-3.jpg'];
+
+    // Only the first/active slide exists in the server-rendered HTML.
+    // The other two are created here, after the page has already
+    // painted, instead of shipping as extra <img> tags up front. Three
+    // same-size images stacked exactly on top of each other (only one
+    // visible at a time via opacity) was confirmed via the real
+    // PageSpeed Insights API to make Chrome never emit a Largest
+    // Contentful Paint trace entry for the page at all (NO_LCP) — even
+    // after ruling out animation timing and viewport-sized exclusion as
+    // the cause. A single, unambiguous image at first paint avoids it.
+    otherSrcs.forEach(function (src) {
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = '';
+      img.className = 'hero__bg-img';
+      img.width = 1920;
+      img.height = 1080;
+      img.loading = 'lazy';
+      slider.insertBefore(img, overlay);
+    });
+
     var slides = document.querySelectorAll('#heroSlider .hero__bg-img');
     if (slides.length < 2) return;
 
